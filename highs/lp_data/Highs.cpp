@@ -31,6 +31,7 @@
 #include "presolve/ICrashX.h"
 #include "qpsolver/a_quass.hpp"
 #include "qpsolver/runtime.hpp"
+#include "qpsolver/statistics.hpp"
 #include "simplex/HSimplex.h"
 #include "simplex/HSimplexDebug.h"
 #include "util/HighsMatrixPic.h"

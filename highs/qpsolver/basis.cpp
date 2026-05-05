@@ -5,10 +5,42 @@
 /*    Available as open-source under the MIT License                     */
 /*                                                                       */
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
-#include "basis.hpp"
-
 #include <cassert>
-#include <memory>
+
+#include "qpsolver/basis.hpp"
+#include "qpsolver/pricing.hpp"
+#include "qpsolver/snippets.hpp"
+
+HVector& Basis::vec2hvec(const QpVector& vec) {
+  buffer_vec2hvec.clear();
+  for (HighsInt i = 0; i < vec.num_nz; i++) {
+    buffer_vec2hvec.index[i] = vec.index[i];
+    buffer_vec2hvec.array[vec.index[i]] = vec.value[vec.index[i]];
+  }
+  buffer_vec2hvec.count = vec.num_nz;
+  buffer_vec2hvec.packFlag = true;
+  return buffer_vec2hvec;
+}
+
+QpVector& Basis::hvec2vec(const HVector& hvec, QpVector& target) {
+  target.reset();
+  for (HighsInt i = 0; i < hvec.count; i++) {
+    target.index[i] = hvec.index[i];
+    target.value[target.index[i]] = hvec.array[hvec.index[i]];
+  }
+  // for (HighsInt i = 0; i < hvec.size; i++) {
+  //   target.index[i] = hvec.index[i];
+  //   target.value[i] = hvec.array[i];
+  // }
+  target.num_nz = hvec.count;
+  return target;
+}
+
+QpVector Basis::hvec2vec(const HVector& hvec) {
+  QpVector vec(hvec.size);
+
+  return hvec2vec(hvec, vec);
+}
 
 Basis::Basis(Runtime& rt, std::vector<HighsInt> active,
              std::vector<BasisStatus> status, std::vector<HighsInt> inactive)

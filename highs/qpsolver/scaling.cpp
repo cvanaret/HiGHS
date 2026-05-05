@@ -5,6 +5,7 @@
 /*    Available as open-source under the MIT License                     */
 /*                                                                       */
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+#include "qpsolver/runtime.hpp"
 #include "qpsolver/scaling.hpp"
 
 #include <algorithm>

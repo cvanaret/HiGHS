@@ -11,6 +11,7 @@
 #include "Highs.h"
 #include "qpsolver/a_asm.hpp"
 #include "qpsolver/crashsolution.hpp"
+#include "qpsolver/statistics.hpp"
 
 static void computeStartingPointHighs(
     Instance& instance, Settings& settings, Statistics& stats,

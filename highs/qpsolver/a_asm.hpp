@@ -8,11 +8,13 @@
 #ifndef __SRC_LIB_QPSOLVER_ASM_HPP__
 #define __SRC_LIB_QPSOLVER_ASM_HPP__
 
-#include "qpsolver/instance.hpp"
 #include "qpsolver/qpconst.hpp"
-#include "qpsolver/settings.hpp"
-#include "qpsolver/statistics.hpp"
-#include "util/HighsTimer.h"
+#include "qpsolver/qpvector.hpp"
+
+class HighsTimer;
+class Instance;
+struct Settings;
+struct Statistics;
 
 enum class QpAsmStatus {
   kOk,
@@ -31,13 +33,7 @@ struct QpSolution {
   std::vector<BasisStatus> status_var;
   std::vector<BasisStatus> status_con;
 
-  QpSolution(Instance& instance)
-      : primal(QpVector(instance.num_var)),
-        rowactivity(QpVector(instance.num_con)),
-        dualvar(instance.num_var),
-        dualcon(instance.num_con),
-        status_var(instance.num_var),
-        status_con(instance.num_con) {}
+  QpSolution(Instance& instance);
 };
 
 struct QpHotstartInformation {

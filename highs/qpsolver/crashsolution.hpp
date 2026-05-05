@@ -8,7 +8,7 @@
 #ifndef __SRC_LIB_CRASHSOLUTION_HPP__
 #define __SRC_LIB_CRASHSOLUTION_HPP__
 
-#include <cstdlib>
+#include <limits>
 
 #include "runtime.hpp"
 

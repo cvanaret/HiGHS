@@ -8,9 +8,10 @@
 #ifndef __SRC_LIB_RATIOTEST_HPP__
 #define __SRC_LIB_RATIOTEST_HPP__
 
-#include <limits>
+#include "qpsolver/instance.hpp"
 
-#include "runtime.hpp"
+struct QpVector;
+struct Runtime;
 
 struct RatiotestResult {
   double alpha;

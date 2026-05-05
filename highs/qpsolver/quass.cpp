@@ -7,27 +7,18 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 #include "qpsolver/quass.hpp"
 
-#include <fenv.h>
-
-#include <algorithm>
-#include <map>
-
-#include "Highs.h"
-#include "lp_data/HighsAnalysis.h"
+#include <cfenv>
 #include "qpsolver/basis.hpp"
-#include "qpsolver/crashsolution.hpp"
 #include "qpsolver/dantzigpricing.hpp"
-#include "qpsolver/devexharrispricing.hpp"
 #include "qpsolver/devexpricing.hpp"
 #include "qpsolver/factor.hpp"
 #include "qpsolver/gradient.hpp"
-#include "qpsolver/instance.hpp"
-#include "qpsolver/perturbation.hpp"
 #include "qpsolver/ratiotest.hpp"
 #include "qpsolver/reducedcosts.hpp"
 #include "qpsolver/reducedgradient.hpp"
-#include "qpsolver/scaling.hpp"
+#include "qpsolver/runtime.hpp"
 #include "qpsolver/snippets.hpp"
+#include "qpsolver/statistics.hpp"
 #include "qpsolver/steepestedgepricing.hpp"
 
 Quass::Quass(Runtime& rt) : runtime(rt) {}
