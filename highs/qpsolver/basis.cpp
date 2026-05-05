@@ -9,6 +9,7 @@
 
 #include "qpsolver/basis.hpp"
 #include "qpsolver/pricing.hpp"
+#include "qpsolver/runtime.hpp"
 #include "qpsolver/snippets.hpp"
 
 HVector& Basis::vec2hvec(const QpVector& vec) {

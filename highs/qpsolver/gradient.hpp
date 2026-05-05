@@ -9,7 +9,8 @@
 #define __SRC_LIB_GRADIENT_HPP__
 
 #include "qpvector.hpp"
-#include "runtime.hpp"
+
+struct Runtime;
 
 class Gradient {
   Runtime& runtime;
@@ -19,28 +20,13 @@ class Gradient {
   HighsInt numupdates = 0;
 
  public:
-  Gradient(Runtime& rt)
-      : runtime(rt), gradient(QpVector(rt.instance.num_var)), uptodate(false) {}
+  Gradient(Runtime& rt);
 
-  void recompute() {
-    runtime.instance.Q.vec_mat(runtime.primal, gradient);
-    gradient += runtime.instance.c;
-    uptodate = true;
-    numupdates = 0;
-  }
+  void recompute();
 
-  QpVector& getGradient() {
-    if (!uptodate ||
-        numupdates >= runtime.settings.gradientrecomputefrequency) {
-      recompute();
-    }
-    return gradient;
-  }
+  QpVector& getGradient();
 
-  void update(QpVector& buffer_Qp, double stepsize) {
-    gradient.saxpy(stepsize, buffer_Qp);
-    numupdates++;
-  }
+  void update(QpVector& buffer_Qp, double stepsize);
 };
 
 #endif

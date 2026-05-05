@@ -8,10 +8,8 @@
 #ifndef __SRC_LIB_VECTOR_HPP__
 #define __SRC_LIB_VECTOR_HPP__
 
-#include <util/HighsInt.h>
+#include "util/HighsInt.h"
 
-#include <cmath>
-#include <cstdio>
 #include <string>
 #include <vector>
 

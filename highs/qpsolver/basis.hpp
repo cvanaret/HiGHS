@@ -12,12 +12,16 @@
 #include <map>
 #include <vector>
 
+#include "qpsolver/matrix.hpp"
+#include "qpsolver/qpconst.hpp"
 #include "qpsolver/qpvector.hpp"
-#include "qpsolver/runtime.hpp"
 #include "util/HFactor.h"
 #include "util/HVector.h"
 
+struct Instance;
 class Pricing;
+struct Runtime;
+struct Settings;
 
 class Basis {
   HVector buffer_vec2hvec;

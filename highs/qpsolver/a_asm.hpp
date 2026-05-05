@@ -1,4 +1,5 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 /*                                                                       */
 /*    This file is part of the HiGHS linear optimization suite           */
 /*                                                                       */
@@ -12,7 +13,7 @@
 #include "qpsolver/qpvector.hpp"
 
 class HighsTimer;
-class Instance;
+struct Instance;
 struct Settings;
 struct Statistics;
 

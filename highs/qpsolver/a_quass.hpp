@@ -14,7 +14,7 @@
 struct HighsBasis;
 struct HighsSolution;
 class HighsTimer;
-class Instance;
+struct Instance;
 struct Settings;
 struct Statistics;
 

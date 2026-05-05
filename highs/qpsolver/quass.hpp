@@ -10,7 +10,7 @@
 
 class Basis;
 class HighsTimer;
-class QpVector;
+struct QpVector;
 struct Runtime;
 
 struct Quass {

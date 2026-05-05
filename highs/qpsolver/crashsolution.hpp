@@ -9,8 +9,7 @@
 #define __SRC_LIB_CRASHSOLUTION_HPP__
 
 #include <limits>
-
-#include "runtime.hpp"
+#include "qpsolver/instance.hpp"
 
 inline bool isfreevar(Instance& instance, HighsInt idx) {
   return instance.var_lo[idx] == -std::numeric_limits<double>::infinity() &&

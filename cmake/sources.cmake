@@ -406,6 +406,13 @@ set(highs_sources
     qpsolver/a_asm.cpp
     qpsolver/a_quass.cpp
     qpsolver/basis.cpp
+    qpsolver/dantzigpricing.cpp
+    qpsolver/devexharrispricing.cpp
+    qpsolver/devexpricing.cpp
+    qpsolver/factor.cpp
+    qpsolver/feasibility_bounded.cpp
+    qpsolver/feasibility_highs.cpp
+    qpsolver/gradient.cpp
     qpsolver/perturbation.cpp
     qpsolver/quass.cpp
     qpsolver/ratiotest.cpp
