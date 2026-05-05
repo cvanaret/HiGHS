@@ -409,6 +409,7 @@ set(highs_sources
     qpsolver/perturbation.cpp
     qpsolver/quass.cpp
     qpsolver/ratiotest.cpp
+    qpsolver/reducedcosts.cpp
     qpsolver/scaling.cpp
     simplex/HEkk.cpp
     simplex/HEkkControl.cpp
