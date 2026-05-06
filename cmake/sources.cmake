@@ -418,6 +418,7 @@ set(highs_sources
     qpsolver/ratiotest.cpp
     qpsolver/reducedcosts.cpp
     qpsolver/scaling.cpp
+    qpsolver/steepestedgepricing.cpp
     simplex/HEkk.cpp
     simplex/HEkkControl.cpp
     simplex/HEkkDebug.cpp
