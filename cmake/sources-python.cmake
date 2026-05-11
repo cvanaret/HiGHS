@@ -252,10 +252,19 @@ set(highs_sources_python
     highs/qpsolver/a_asm.cpp
     highs/qpsolver/a_quass.cpp
     highs/qpsolver/basis.cpp
+    highs/qpsolver/dantzigpricing.cpp
+    highs/qpsolver/devexharrispricing.cpp
+    highs/qpsolver/devexpricing.cpp
+    highs/qpsolver/factor.cpp
+    highs/qpsolver/feasibility_bounded.cpp
+    highs/qpsolver/feasibility_highs.cpp
+    highs/qpsolver/gradient.cpp
     highs/qpsolver/perturbation.cpp
     highs/qpsolver/quass.cpp
     highs/qpsolver/ratiotest.cpp
+    highs/qpsolver/reducedcosts.cpp
     highs/qpsolver/scaling.cpp
+    highs/qpsolver/steepestedgepricing.cpp
     highs/simplex/HEkk.cpp
     highs/simplex/HEkkControl.cpp
     highs/simplex/HEkkDebug.cpp
