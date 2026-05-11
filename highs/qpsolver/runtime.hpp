@@ -8,11 +8,9 @@
 #ifndef __SRC_LIB_RUNTIME_HPP__
 #define __SRC_LIB_RUNTIME_HPP__
 
-#include "instance.hpp"
+#include "qpsolver/instance.hpp"
 #include "qpsolver/qpconst.hpp"
-#include "settings.hpp"
-#include "statistics.hpp"
-#include "util/HighsTimer.h"
+#include "qpsolver/settings.hpp"
 
 struct Runtime {
   Instance instance;

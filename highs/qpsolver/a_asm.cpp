@@ -7,8 +7,19 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 #include "qpsolver/a_asm.hpp"
 
+#include "qpsolver/basis.hpp"
+#include "qpsolver/instance.hpp"
 #include "qpsolver/quass.hpp"
+#include "qpsolver/runtime.hpp"
 #include "util/HighsCDouble.h"
+
+QpSolution::QpSolution(Instance& instance)
+      : primal(QpVector(instance.num_var)),
+        rowactivity(QpVector(instance.num_con)),
+        dualvar(instance.num_var),
+        dualcon(instance.num_con),
+        status_var(instance.num_var),
+        status_con(instance.num_con) {}
 
 QpAsmStatus solveqp_actual(Instance& instance, Settings& settings,
                            QpHotstartInformation& startinfo, Statistics& stats,

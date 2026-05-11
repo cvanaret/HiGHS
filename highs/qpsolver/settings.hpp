@@ -8,9 +8,10 @@
 #ifndef __SRC_LIB_SETTINGS_HPP__
 #define __SRC_LIB_SETTINGS_HPP__
 
+#include <limits>
 #include "eventhandler.hpp"
-#include "qpconst.hpp"
-#include "statistics.hpp"
+
+struct Statistics;
 
 enum class RatiotestStrategy { TwoPass, Textbook };
 

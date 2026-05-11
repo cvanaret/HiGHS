@@ -10,6 +10,7 @@
 
 #include <chrono>
 #include <vector>
+#include "util/HighsInt.h"
 
 struct Statistics {
   HighsInt phase1_iterations = 0;

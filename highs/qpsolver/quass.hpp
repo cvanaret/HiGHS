@@ -8,11 +8,10 @@
 #ifndef __SRC_LIB_QUASS_HPP__
 #define __SRC_LIB_QUASS_HPP__
 
-#include "qpsolver/basis.hpp"
-#include "qpsolver/eventhandler.hpp"
-#include "qpsolver/factor.hpp"
-#include "qpsolver/instance.hpp"
-#include "qpsolver/runtime.hpp"
+class Basis;
+class HighsTimer;
+struct QpVector;
+struct Runtime;
 
 struct Quass {
   Quass(Runtime& rt);

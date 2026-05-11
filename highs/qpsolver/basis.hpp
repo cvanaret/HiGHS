@@ -12,50 +12,27 @@
 #include <map>
 #include <vector>
 
-#include "qpsolver/instance.hpp"
-#include "qpsolver/pricing.hpp"
+#include "qpsolver/matrix.hpp"
 #include "qpsolver/qpconst.hpp"
-#include "qpsolver/runtime.hpp"
-#include "qpsolver/snippets.hpp"
+#include "qpsolver/qpvector.hpp"
 #include "util/HFactor.h"
 #include "util/HVector.h"
-#include "util/HVectorBase.h"
+
+struct Instance;
+class Pricing;
+struct Runtime;
+struct Settings;
 
 class Basis {
   HVector buffer_vec2hvec;
   QpVector Ztprod_res;
   QpVector buffer_Zprod;
 
-  HVector& vec2hvec(const QpVector& vec) {
-    buffer_vec2hvec.clear();
-    for (HighsInt i = 0; i < vec.num_nz; i++) {
-      buffer_vec2hvec.index[i] = vec.index[i];
-      buffer_vec2hvec.array[vec.index[i]] = vec.value[vec.index[i]];
-    }
-    buffer_vec2hvec.count = vec.num_nz;
-    buffer_vec2hvec.packFlag = true;
-    return buffer_vec2hvec;
-  }
+  HVector& vec2hvec(const QpVector& vec);
 
-  QpVector& hvec2vec(const HVector& hvec, QpVector& target) {
-    target.reset();
-    for (HighsInt i = 0; i < hvec.count; i++) {
-      target.index[i] = hvec.index[i];
-      target.value[target.index[i]] = hvec.array[hvec.index[i]];
-    }
-    // for (HighsInt i = 0; i < hvec.size; i++) {
-    //   target.index[i] = hvec.index[i];
-    //   target.value[i] = hvec.array[i];
-    // }
-    target.num_nz = hvec.count;
-    return target;
-  }
+  QpVector& hvec2vec(const HVector& hvec, QpVector& target);
 
-  QpVector hvec2vec(const HVector& hvec) {
-    QpVector vec(hvec.size);
-
-    return hvec2vec(hvec, vec);
-  }
+  QpVector hvec2vec(const HVector& hvec);
 
   Runtime& runtime;
   HFactor basisfactor;

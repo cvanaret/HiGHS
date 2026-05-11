@@ -6,6 +6,9 @@
 /*                                                                       */
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 #include "qpsolver/ratiotest.hpp"
+#include "qpsolver/runtime.hpp"
+
+#include <limits>
 
 static double step(double x, double p, double l, double u, double t) {
   if (p < -t && l > -std::numeric_limits<double>::infinity()) {

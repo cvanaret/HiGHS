@@ -8,10 +8,11 @@
 #ifndef __SRC_LIB_REDUCEDCOSTS_HPP__
 #define __SRC_LIB_REDUCEDCOSTS_HPP__
 
-#include "qpsolver/basis.hpp"
-#include "qpsolver/gradient.hpp"
 #include "qpsolver/qpvector.hpp"
-#include "qpsolver/runtime.hpp"
+
+class Basis;
+class Gradient;
+struct Runtime;
 
 class ReducedCosts {
   Basis& basis;
@@ -22,25 +23,13 @@ class ReducedCosts {
   bool uptodate;
 
  public:
-  ReducedCosts(Runtime& rt, Basis& bas, Gradient& grad)
-      : basis(bas),
-        gradient(grad),
-        reducedcosts(QpVector(rt.instance.num_var)),
-        uptodate(false) {}
+  ReducedCosts(Runtime& rt, Basis& bas, Gradient& grad);
 
-  void recompute() {
-    basis.ftran(gradient.getGradient(), reducedcosts);
-    uptodate = true;
-  }
+  void recompute();
 
-  QpVector& getReducedCosts() {
-    if (!uptodate) {
-      recompute();
-    }
-    return reducedcosts;
-  }
+  QpVector& getReducedCosts();
 
-  void update() { uptodate = false; }
+  void update();
 };
 
 #endif

@@ -7,9 +7,11 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 #include "qpsolver/a_quass.hpp"
 
-#include "qpsolver/a_asm.hpp"
+#include "lp_data/HStruct.h"
 #include "qpsolver/feasibility_bounded.hpp"
 #include "qpsolver/feasibility_highs.hpp"
+#include "qpsolver/instance.hpp"
+#include "qpsolver/settings.hpp"
 
 static QpAsmStatus quass2highs(Instance& instance, Settings& settings,
                                Statistics& stats,

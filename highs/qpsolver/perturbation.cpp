@@ -6,6 +6,7 @@
 /*                                                                       */
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 #include "qpsolver/perturbation.hpp"
+#include "qpsolver/runtime.hpp"
 
 #include <random>
 

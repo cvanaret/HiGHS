@@ -8,10 +8,9 @@
 #ifndef __SRC_LIB_VECTOR_HPP__
 #define __SRC_LIB_VECTOR_HPP__
 
-#include <util/HighsInt.h>
+#include "util/HighsInt.h"
 
 #include <cmath>
-#include <cstdio>
 #include <string>
 #include <vector>
 
@@ -96,7 +95,7 @@ struct QpVector {
     HighsInt new_idx = 0;
 
     for (HighsInt i = 0; i < num_nz; i++) {
-      if (fabs(value[index[i]]) > threshold) {
+      if (std::abs(value[index[i]]) > threshold) {
         index[new_idx++] = index[i];
       } else {
         value[index[i]] = 0.0;
