@@ -12,6 +12,7 @@
 #include "factor.hpp"
 #include "matrix.hpp"
 #include "qpconst.hpp"
+#include "qpvector.hpp"
 #include "runtime.hpp"
 
 using std::min;
