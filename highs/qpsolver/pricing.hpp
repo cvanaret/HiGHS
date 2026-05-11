@@ -8,7 +8,7 @@
 #ifndef __SRC_LIB_PRICING_HPP__
 #define __SRC_LIB_PRICING_HPP__
 
-#include "HighsInt.h"
+#include "util/HighsInt.h"
 
 struct QpVector;
 
